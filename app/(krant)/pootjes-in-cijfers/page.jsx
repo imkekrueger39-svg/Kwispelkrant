@@ -1,4 +1,3 @@
-import { HondenkaartTeaser } from '../hondenkaart/teaser';
 import { connection } from 'next/server';
 import { austinVerversing, leesAustin } from '../../../lib/austin-pootjes-cache';
 import { Bloem } from '../onderdelen';
@@ -36,7 +35,6 @@ export default async function PootjesInCijfers() {
           {data.length > 0 && <><br />{datumformaat.formatRange(Date.parse(data[0].date), Date.parse(data.at(-1).date))}</>}
         </p>
       </header>
-      <HondenkaartTeaser />
       <Pootjesgrafiek data={data} />
       <section className={stijl.duiding} aria-labelledby="austin-bronnen">
         <h2 id="austin-bronnen">Bronnen</h2>

@@ -15,18 +15,7 @@ export function KrantKader({ children }) {
   return (
     <div className="krant">
       <a className="skiplink" href="#inhoud">Direct naar inhoud</a>
-      <header>
-        <div className="bovenbalk"><span aria-hidden="true">✦</span> Hondennieuws dat je bijblijft <span aria-hidden="true">✦</span></div>
-        <div className="masthead kader">
-          <Bloem className="masthead-links" />
-          <Link href="/" className="merk" aria-label="Kwispelkrant, voorpagina">
-            <Hoofdlogo />
-            <span>Kwispelkrant<span className="merk-punt" aria-hidden="true">.</span></span>
-          </Link>
-          <Bloem className="masthead-rechts" />
-        </div>
-        <Navigatie />
-      </header>
+      <Navigatie />
       <main className="kader hoofdinhoud" id="inhoud" tabIndex={-1}>{children}</main>
       <footer className="voet">
         <div className="kader voet-inhoud">

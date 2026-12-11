@@ -17,8 +17,8 @@ export default async function Nieuwsfeed({ overzicht = false }) {
     <section className={stijl.feed} aria-labelledby="externe-nieuwskop">
       <header className={stijl.kop}>
         <div>
-          <Kop id="externe-nieuwskop" lang="en">LATEST NEWS <Bloem /></Kop>
-          <p>Vers van de hondenpers!</p>
+          <Kop id="externe-nieuwskop">{overzicht ? 'Live nieuws' : 'Live hondennieuws'} <Bloem /></Kop>
+          <p>De nieuwste hondenkoppen op één plek.</p>
         </div>
         <span className={stijl.poot} aria-hidden="true">🐾</span>
       </header>

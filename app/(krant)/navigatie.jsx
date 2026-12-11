@@ -1,14 +1,15 @@
 'use client';
 
 import { ChartNoAxesColumn, ChevronDown, Heart, House, Map, Menu, MessageCircleQuestion, Newspaper, PawPrint, Search, Stamp, Zap } from 'lucide-react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useId, useRef, useState } from 'react';
 
 const hoofdlinks = [
   { href: '/', label: 'Voorpagina', icoon: House },
-  { href: '/artikelen', label: 'Artikelen', icoon: Newspaper },
-  { href: '/latest-news', label: 'Latest News', icoon: Zap },
+  { href: '/artikelen', label: 'Onze artikelen', icoon: Newspaper },
+  { href: '/latest-news', label: 'Live nieuws', icoon: Zap },
   { href: '/pootjes-in-cijfers', label: 'Pootjes in cijfers', icoon: ChartNoAxesColumn },
   { href: '/hondenkaart', label: 'Hondenkaart', icoon: Map },
 ];
@@ -17,6 +18,7 @@ const ontdeklinks = [
   { href: '/kwispelpas', label: 'De Kwispelpas', icoon: Stamp },
   { href: '/snuffelzoeker', label: 'De Snuffelzoeker', icoon: Search },
   { href: '/blaf-of-blaat', label: 'Blaf of Blaat?', icoon: MessageCircleQuestion },
+  { href: '/quiz', label: 'Kwispelquiz', icoon: PawPrint },
 ];
 
 const overOns = { href: '/over-ons', label: 'Over ons', icoon: Heart };
@@ -27,11 +29,11 @@ function huidigeLink(pathname, href) {
 }
 
 function Navigatielink({ link, pathname, onNavigate }) {
-  const { href, label, icoon: Icoon, accent } = link;
+  const { href, label, icoon: Icoon } = link;
 
   return (
     <Link href={href} aria-current={huidigeLink(pathname, href)} onNavigate={onNavigate}>
-      <Icoon className={accent ? 'navigatie-accent' : undefined} size={16} aria-hidden="true" />
+      <Icoon size={16} aria-hidden="true" />
       <span>{label}</span>
     </Link>
   );
@@ -74,7 +76,7 @@ function gebruikUitklapper() {
 }
 
 function speelRubriekActief(pathname) {
-  return pathname === '/quiz' || ontdeklinks.some(({ href }) => huidigeLink(pathname, href));
+  return ontdeklinks.some(({ href }) => huidigeLink(pathname, href));
 }
 
 function Kwispelpoot({ pathname, sluitNavigatie }) {
@@ -110,22 +112,26 @@ function Kwispelpoot({ pathname, sluitNavigatie }) {
 
 function Hoofdmenu({ pathname }) {
   const menu = gebruikUitklapper();
-  const huidig = [...hoofdlinks, overOns].find(link => huidigeLink(pathname, link.href))?.label
-    ?? (speelRubriekActief(pathname) ? 'Speel mee!' : undefined);
   return (
-    <nav ref={menu.groep} className="hoofdnavigatie" aria-label="Hoofdnavigatie">
-      <button ref={menu.knop} type="button" className="compacte-navigatie"
-        aria-expanded={menu.open} aria-controls={menu.id} onClick={menu.wissel}>
-        <Menu size={19} aria-hidden="true" /> Menu
-        {huidig && <span aria-hidden="true">{huidig}</span>}
-        <ChevronDown size={16} aria-hidden="true" />
-      </button>
-      <div className="hoofdlinks" id={menu.id} data-open={menu.open}>
-        {hoofdlinks.map(link => <Navigatielink key={link.href} link={link} pathname={pathname} onNavigate={menu.sluit} />)}
-        <Kwispelpoot pathname={pathname} sluitNavigatie={menu.sluit} />
-        <Navigatielink link={overOns} pathname={pathname} onNavigate={menu.sluit} />
-      </div>
-    </nav>
+    <header className="navigatiebalk">
+      <nav ref={menu.groep} className="hoofdnavigatie" aria-label="Hoofdnavigatie">
+        <Link href="/" className="navigatiemerk" aria-label="Kwispelkrant, voorpagina"
+          onNavigate={menu.sluit}>
+          <Image src="/brand/logo.png" width={36} height={36} alt="" />
+          <span>Kwispelkrant<span className="navigatiemerk-punt">.</span></span>
+        </Link>
+        <button ref={menu.knop} type="button" className="compacte-navigatie"
+          aria-expanded={menu.open} aria-controls={menu.id} onClick={menu.wissel}>
+          <Menu size={19} aria-hidden="true" /> Menu
+          <ChevronDown size={16} aria-hidden="true" />
+        </button>
+        <div className="hoofdlinks" id={menu.id} data-open={menu.open}>
+          {hoofdlinks.map(link => <Navigatielink key={link.href} link={link} pathname={pathname} onNavigate={menu.sluit} />)}
+          <Kwispelpoot pathname={pathname} sluitNavigatie={menu.sluit} />
+          <Navigatielink link={overOns} pathname={pathname} onNavigate={menu.sluit} />
+        </div>
+      </nav>
+    </header>
   );
 }
 

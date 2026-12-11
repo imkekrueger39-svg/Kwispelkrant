@@ -3,7 +3,7 @@ import { categories } from '../../../keystatic.config';
 import { alleArtikelen } from '../../../lib/artikelen';
 import { Artikelkaarten, Bloem } from '../onderdelen';
 
-export const metadata = { title: 'Artikelen' };
+export const metadata = { title: 'Onze artikelen' };
 
 export default async function Artikelen({ searchParams }) {
   const { categorie } = await searchParams;
@@ -13,7 +13,7 @@ export default async function Artikelen({ searchParams }) {
 
   return (
     <>
-      <div className="paginakop"><h1>Artikelen <Bloem /></h1></div>
+      <div className="paginakop"><h1>Onze artikelen <Bloem /></h1></div>
       <nav className="filters" aria-label="Filter op categorie">
         <Link href="/artikelen" aria-current={!gekozen ? 'page' : undefined}>Alle artikelen</Link>
         {categories.map(({ label, value }) => (

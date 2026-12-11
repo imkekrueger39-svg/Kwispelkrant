@@ -1,4 +1,4 @@
-:global(.uitgelicht) + .feed, :global(.quizblok) + .feed {
+:global(.quizblok) + .feed {
   margin-top: clamp(2.5rem, 5vw, 4.7rem);
 }
 
