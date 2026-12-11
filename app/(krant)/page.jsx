@@ -1,3 +1,4 @@
+import { HondenkaartTeaser } from './hondenkaart/teaser';
 import Link from 'next/link';
 import Nieuwsfeed from './latest-news/nieuwsfeed';
 import { PootjesUitgelicht, SpeelEnOntdek } from './voorpagina-rubrieken';
@@ -41,6 +42,7 @@ export default async function Voorpagina() {
         </div>
         {artikelen.length ? <Artikelkaarten artikelen={artikelen.slice(0, 3)} /> : <p>Er zijn nog geen artikelen.</p>}
       </section>
+      <HondenkaartTeaser />
       <PootjesUitgelicht />
       <SpeelEnOntdek />
     </>
