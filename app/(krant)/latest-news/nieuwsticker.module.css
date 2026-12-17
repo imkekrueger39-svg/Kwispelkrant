@@ -1,0 +1,67 @@
+.balk {
+  display: flex;
+  height: 50px;
+  background: var(--kers);
+  color: var(--papier);
+  font: 1rem/1.3 var(--display);
+}
+
+.balk button {
+  order: 1;
+  flex: 0 0 50px;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  color: inherit;
+  border: none;
+  cursor: pointer;
+}
+
+.venster {
+  flex: 1;
+  overflow: hidden;
+}
+
+.baan {
+  display: flex;
+  width: max-content;
+  min-width: 200%;
+  height: 100%;
+  animation: rollen linear infinite;
+}
+
+.reeks {
+  display: flex;
+  flex: 1;
+  justify-content: space-around;
+}
+
+.reeks a {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.reeks svg { margin-inline: 1.4rem; }
+.reeks a:hover { text-decoration: underline; }
+.balk button:focus-visible, .reeks a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -3px;
+}
+
+@keyframes rollen {
+  to { transform: translateX(-50%); }
+}
+
+@media (hover: hover) {
+  .venster:hover .baan { animation-play-state: paused; }
+}
+
+.venster:has(a:focus-visible) .baan { animation: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .venster { overflow-x: auto; }
+  .baan { animation: none; min-width: 100%; }
+  .reeks[aria-hidden="true"], .balk button { display: none; }
+}

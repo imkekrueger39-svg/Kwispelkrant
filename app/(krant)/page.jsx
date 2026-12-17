@@ -2,7 +2,8 @@ import Image from 'next/image';
 import { PawPrint } from 'lucide-react';
 import { HondenkaartTeaser } from './hondenkaart/teaser';
 import Link from 'next/link';
-import Nieuwsfeed from './latest-news/nieuwsfeed';
+import Nieuwsticker from './latest-news/nieuwsticker';
+import { haalLaatsteNieuws } from '../../lib/laatste-nieuws.mjs';
 import { PootjesUitgelicht, SpeelEnOntdek } from './voorpagina-rubrieken';
 import { Bloem } from './onderdelen';
 
@@ -36,10 +37,12 @@ function VoorpaginaHero() {
   );
 }
 
-export default function Voorpagina() {
+export default async function Voorpagina() {
+  const berichten = (await haalLaatsteNieuws()).slice(0, 6);
   return (
     <>
       <VoorpaginaHero />
+      <Nieuwsticker berichten={berichten} />
       <div className="kader voorpagina-inhoud">
         <section className="quizblok" aria-labelledby="quizblok-titel">
           <span className="quizblok-poot" aria-hidden="true">🐾</span>
@@ -49,7 +52,6 @@ export default function Voorpagina() {
           </div>
           <Link className="knop" href="/quiz">Ontdek jouw hondenmatch!</Link>
         </section>
-        <Nieuwsfeed />
         <SpeelEnOntdek />
         <HondenkaartTeaser />
         <PootjesUitgelicht />
