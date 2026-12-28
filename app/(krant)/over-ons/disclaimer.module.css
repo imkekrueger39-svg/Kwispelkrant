@@ -1,0 +1,66 @@
+.disclaimer {
+  margin-top: clamp(2rem, 5vw, 4rem);
+  padding: clamp(1.75rem, 4vw, 3.5rem) clamp(1rem, 5vw, 4rem);
+  background: var(--beige);
+  border: 2px solid var(--kers);
+  border-radius: 1.25rem;
+  box-shadow: 0 .28rem 0 var(--goud);
+  font-size: clamp(1.05rem, 1.6vw, 1.2rem);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .55rem;
+  font: 750 clamp(.65rem, 1.3vw, .8rem)/1.4 var(--label);
+  letter-spacing: .12em;
+  text-align: center;
+}
+
+.disclaimer h2 {
+  margin: 1rem auto 1.5rem;
+  max-width: 17em;
+  font-size: clamp(1.65rem, 4.5vw, 3.75rem);
+  text-align: center;
+  text-wrap: balance;
+}
+
+.disclaimer p { margin: 0; }
+.disclaimer p + p { margin-top: 1em; }
+.intro { max-width: 43rem; margin-inline: auto; }
+
+.disclaimer .nadruk {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(.5rem, 2vw, 1.5rem);
+  margin-block: 1.75rem;
+  padding-block: 1.25rem;
+  border-block: 1px solid var(--kers);
+  text-align: center;
+  text-wrap: balance;
+}
+
+.nadruk strong, .slot {
+  font: 400 clamp(1.2rem, 2.3vw, 1.85rem)/1.3 var(--display);
+  letter-spacing: -.025em;
+}
+
+.disclaimer .slot {
+  margin-top: 1.75rem;
+  text-align: center;
+  text-wrap: balance;
+  font-size: clamp(1.1rem, 2vw, 1.45rem);
+}
+
+@media (min-width: 960px) {
+  .tekst {
+    columns: 2;
+    column-gap: 3rem;
+    column-rule: 1px solid var(--lijn);
+  }
+  .tekst p { break-inside: avoid; }
+}
